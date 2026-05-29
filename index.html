@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>铃铛的车库 - 车型百科</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="header">
+    <h1>🔔 铃铛的车库</h1>
+    <p class="subtitle">探索你喜爱的汽车品牌与车型</p>
+  </div>
+
+  <div class="container">
+    <div id="brand-list"></div>
+  </div>
+
+  <script src="data/brands.js"></script>
+  <script src="data/cars.js"></script>
+  <script src="js/data.js"></script>
+  <script>
+    // 首页：渲染所有品牌卡片
+    var brands = getAllBrands();
+    var html = '<div class="brand-grid">';
+
+    for (var i = 0; i < brands.length; i++) {
+      var b = brands[i];
+      html += '<a href="brand.html?brand=' + b.id + '" class="brand-card">';
+      html += '  <div class="brand-logo">';
+      html += '    <span class="brand-initial">' + b.name.charAt(0) + '</span>';
+      if (b.logo) {
+        html += '    <img src="' + b.logo + '" alt="' + b.name + '" onload="this.previousElementSibling.style.display=\'none\'" onerror="this.style.display=\'none\'">';
+      }
+      html += '  </div>';
+      html += '  <div class="brand-name">' + b.name + '</div>';
+      html += '  <div class="brand-name-en">' + b.name_en + '</div>';
+      html += '</a>';
+    }
+
+    html += '</div>';
+    document.getElementById('brand-list').innerHTML = html;
+  </script>
+</body>
+</html>

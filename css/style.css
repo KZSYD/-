@@ -1,0 +1,474 @@
+/* ===== 全局重置 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #f5f5f7;
+  color: #1d1d1f;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ===== 头部 ===== */
+.header {
+  background: #1a1a2e;
+  color: #fff;
+  padding: 20px 0;
+  text-align: center;
+}
+
+.header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.header .subtitle {
+  font-size: 14px;
+  color: #a0a0b0;
+  margin-top: 4px;
+}
+
+/* ===== 容器 ===== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* ===== 面包屑导航 ===== */
+.breadcrumb {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.breadcrumb a {
+  color: #0066cc;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* ===== 品牌卡片网格 ===== */
+.brand-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.brand-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px 16px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.brand-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.brand-card .brand-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  overflow: hidden;
+}
+
+.brand-card .brand-logo.no-image {
+  background: #1a1a2e;
+}
+
+.brand-card .brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brand-card .brand-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.brand-card .brand-name-en {
+  font-size: 13px;
+  color: #999;
+  margin-top: 2px;
+}
+
+/* ===== 品牌头部 ===== */
+.brand-header {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.brand-header .brand-logo-large {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.brand-header .brand-logo-large.no-image {
+  background: #1a1a2e;
+}
+
+.brand-header .brand-logo-large img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brand-header .brand-info h2 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.brand-header .brand-info .brand-meta {
+  font-size: 14px;
+  color: #999;
+  margin-top: 2px;
+}
+
+.brand-header .brand-info .brand-desc {
+  font-size: 14px;
+  color: #666;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+/* ===== 车型卡片网格 ===== */
+.car-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.car-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.car-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.car-card .car-image {
+  width: 100%;
+  background: #f5f5f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.car-card .car-image img {
+  width: 100%;
+  height: auto;
+  max-height: 200px;
+  object-fit: contain;
+}
+
+.car-card .car-info {
+  padding: 14px;
+}
+
+.car-card .car-info .car-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.car-card .car-info .car-name-en {
+  font-size: 13px;
+  color: #999;
+}
+
+.car-card .car-info .car-meta {
+  font-size: 13px;
+  color: #666;
+  margin-top: 6px;
+}
+
+/* ===== 详情页 ===== */
+.detail-header {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  margin-bottom: 24px;
+}
+
+.detail-header .car-image-large {
+  width: 100%;
+  background: #f5f5f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.detail-header .car-image-large img {
+  width: 100%;
+  height: auto;
+  max-height: 480px;
+  object-fit: contain;
+}
+
+.detail-header .car-title-section {
+  padding: 20px 24px;
+}
+
+.detail-header .car-title-section h2 {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.detail-header .car-title-section .car-subtitle {
+  font-size: 15px;
+  color: #999;
+  margin-top: 4px;
+}
+
+/* ===== 规格表格 ===== */
+.specs-section {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  margin-bottom: 24px;
+}
+
+.specs-section h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.spec-item {
+  padding: 12px 16px;
+  background: #f5f5f7;
+  border-radius: 8px;
+}
+
+.spec-item .spec-label {
+  font-size: 12px;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.spec-item .spec-value {
+  font-size: 15px;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+/* ===== 描述 ===== */
+.description-section {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.description-section h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.description-section p {
+  font-size: 15px;
+  color: #444;
+  line-height: 1.8;
+}
+
+/* ===== 配置卡片 ===== */
+.trim-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.trim-card {
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 20px;
+  transition: box-shadow 0.2s;
+}
+
+.trim-card:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.trim-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.trim-name {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.trim-price {
+  font-size: 20px;
+  font-weight: 700;
+  color: #e74c3c;
+}
+
+.trim-specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.trim-spec-item {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 0;
+}
+
+.trim-spec-label {
+  font-size: 11px;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.trim-spec-item span:last-child {
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.trim-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.tag {
+  background: #e8f0fe;
+  color: #1a73e8;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* ===== 外观 & 内饰选项 ===== */
+.options-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.options-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.options-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #666;
+  min-width: 72px;
+  padding-top: 4px;
+}
+
+.options-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ===== 加载 & 错误 ===== */
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  color: #999;
+  font-size: 16px;
+}
+
+.error {
+  text-align: center;
+  padding: 60px 20px;
+  color: #e74c3c;
+  font-size: 16px;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 600px) {
+  .brand-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .car-grid {
+    grid-template-columns: 1fr;
+  }
+  .brand-header {
+    flex-direction: column;
+    text-align: center;
+  }
+  .detail-header .car-image-large img {
+    max-height: 280px;
+  }
+
+  .car-card .car-image img {
+    max-height: 160px;
+  }
+}

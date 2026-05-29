@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>品牌车型 - 铃铛的车库</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="header">
+    <h1>🔔 铃铛的车库</h1>
+    <p class="subtitle">探索你喜爱的汽车品牌与车型</p>
+  </div>
+
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">首页</a> &gt; <span id="breadcrumb-brand">品牌</span>
+    </div>
+    <div id="brand-header"></div>
+    <div id="car-list"></div>
+  </div>
+
+  <script src="data/brands.js"></script>
+  <script src="data/cars.js"></script>
+  <script src="js/data.js"></script>
+  <script>
+    // 从 URL 获取品牌 ID
+    var params = new URLSearchParams(window.location.search);
+    var brandId = params.get('brand');
+
+    if (!brandId) {
+      document.getElementById('car-list').innerHTML = '<div class="error">缺少品牌参数</div>';
+    } else {
+      var brand = getBrandById(brandId);
+
+      if (!brand) {
+        document.getElementById('car-list').innerHTML = '<div class="error">未找到该品牌</div>';
+      } else {
+        // 面包屑
+        document.getElementById('breadcrumb-brand').textContent = brand.name;
+
+        // 品牌头部
+        var headerHtml = '<div class="brand-header">';
+        headerHtml += '  <div class="brand-logo-large">';
+        headerHtml += '    <span class="brand-initial">' + brand.name.charAt(0) + '</span>';
+        if (brand.logo) {
+          headerHtml += '    <img src="' + brand.logo + '" alt="' + brand.name + '" onload="this.previousElementSibling.style.display=\'none\'" onerror="this.style.display=\'none\'">';
+        }
+        headerHtml += '  </div>';
+        headerHtml += '  <div class="brand-info">';
+        headerHtml += '    <h2>' + brand.name + ' <span style="font-weight:400;font-size:18px;color:#999;">' + brand.name_en + '</span></h2>';
+        headerHtml += '    <div class="brand-meta">' + (brand.country || '') + ' · ' + getCarCountByBrand(brandId) + ' 款车型</div>';
+        if (brand.description) {
+          headerHtml += '    <div class="brand-desc">' + brand.description + '</div>';
+        }
+        headerHtml += '  </div>';
+        headerHtml += '</div>';
+        document.getElementById('brand-header').innerHTML = headerHtml;
+
+        // 车型列表
+        var cars = getCarsByBrand(brandId);
+        var carHtml = '<div class="car-grid">';
+
+        for (var i = 0; i < cars.length; i++) {
+          var c = cars[i];
+          carHtml += '<a href="car.html?id=' + c.id + '" class="car-card">';
+
+          if (c.images && c.images.length > 0) {
+            carHtml += '  <div class="car-image"><img src="' + c.images[0] + '" alt="' + c.name + '" onerror="this.style.display=\'none\'"></div>';
+          } else {
+            carHtml += '  <div class="car-image">暂无图片</div>';
+          }
+
+          carHtml += '  <div class="car-info">';
+          carHtml += '    <div class="car-name">' + c.name + '</div>';
+          carHtml += '    <div class="car-name-en">' + c.name_en + (c.sub_name ? ' · ' + c.sub_name : '') + '</div>';
+          carHtml += '    <div class="car-meta">' + c.year + ' · ' + (c.type || '') + (c.manufacturer ? ' · ' + c.manufacturer : '') + '</div>';
+          carHtml += '  </div>';
+          carHtml += '</a>';
+        }
+
+        carHtml += '</div>';
+        document.getElementById('car-list').innerHTML = carHtml;
+      }
+    }
+  </script>
+</body>
+</html>

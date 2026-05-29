@@ -1,0 +1,44 @@
+<h2>第二部分：数据格式设计</h2>
+<p class="subtitle">你只需要按这个格式填写 JSON 文件即可</p>
+
+<div class="section">
+  <h3>品牌数据 (data/brands.json)</h3>
+  <pre style="background:#1e1e2e;color:#cdd6f4;padding:16px;border-radius:8px;font-size:13px;line-height:1.5;">
+[
+  {
+    "id": "toyota",
+    "name": "丰田",
+    "name_en": "Toyota",
+    "logo": "images/brands/toyota.png",
+    "country": "日本",
+    "description": "丰田汽车公司..."
+  }
+]</pre>
+</div>
+
+<div class="section">
+  <h3>车型数据 (data/cars.json)</h3>
+  <pre style="background:#1e1e2e;color:#cdd6f4;padding:16px;border-radius:8px;font-size:13px;line-height:1.5;">
+[
+  {
+    "id": "camry-2023",
+    "brand_id": "toyota",
+    "name": "凯美瑞",
+    "name_en": "Camry",
+    "year": "2023",
+    "type": "轿车",
+    "images": ["camry-01.jpg", "camry-02.jpg"],
+    "specs": {
+      "engine": "2.5L 直列4缸",
+      "power": "206马力",
+      "transmission": "8速自动",
+      "drive": "前轮驱动",
+      "fuel": "汽油"
+    },
+    "description": "丰田凯美瑞是一款..."
+  }
+]</pre>
+</div>
+
+<p>可选的扩展字段：价格、尺寸、油耗、0-100加速等，可以根据需要自己加。</p>
+<p><strong>这个数据格式你觉得OK吗？</strong> 下一步我会展示页面设计。</p>
